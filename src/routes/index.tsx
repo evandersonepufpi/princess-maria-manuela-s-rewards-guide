@@ -127,7 +127,7 @@ function Dashboard() {
   const connect = () => { const c = codeInput.trim(); if (c.length >= 8) setCode(c); };
   const newCode = () => {
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; const a = new Uint32Array(10); crypto.getRandomValues(a);
-    const c = Array.from(a, (n) => chars[n % chars.length]).join(""); setCodeInput(c); setCode(c);
+    const c = Array.from(a, (n) => chars.charAt(n % chars.length)).join(""); setCodeInput(c); setCode(c);
   };
   const disconnect = () => { setCode(""); setCodeInput(""); setSync("local"); };
 
@@ -220,7 +220,7 @@ function Header({ sync }: { sync: Sync }) {
     <header className="relative overflow-hidden bg-primary text-primary-foreground">
       <Castle />
       {Array.from({ length: 22 }, (_, i) => (
-        <span key={i} className="absolute h-2 w-3 rounded-sm opacity-80" style={{ background: dots[i % 6], left: `${(i * 37) % 100}%`, top: `${(i * 53) % 80}%`, transform: `rotate(${i * 29}deg)` }} />))}
+        <span key={i} className="absolute h-2 w-3 rounded-sm opacity-80" style={{ background: dots[i % 6] ?? "", left: `${(i * 37) % 100}%`, top: `${(i * 53) % 80}%`, transform: `rotate(${i * 29}deg)` }} />))}
       <div className="relative mx-auto flex max-w-5xl flex-col items-center gap-2 px-4 py-6 text-center md:flex-row md:text-left">
         <Crown />
         <div className="flex-1">
@@ -301,7 +301,7 @@ function Movie({ stars, goalN, jump }: { stars: number; goalN: number; jump: num
       <h2 className="text-2xl font-bold">Dia do Filme</h2>
       <p className="text-sm opacity-80">Toda sexta-feira. Meta: {goalN} estrelas na semana.</p>
       <div className="mt-3 flex justify-between px-2">{Array.from({ length: 14 }, (_, i) => (
-        <span key={i} className="bulb inline-block h-3 w-3 rounded-full" style={{ background: bulbs[i % 6], color: bulbs[i % 6], animationDelay: `${(i % 4) * 0.25}s` }} />))}</div>
+        <span key={i} className="bulb inline-block h-3 w-3 rounded-full" style={{ background: bulbs[i % 6], color: bulbs[i % 6] ?? "", animationDelay: `${(i % 4) * 0.25}s` }} />))}</div>
       <div className="relative mt-2 h-56 overflow-hidden rounded-xl bg-primary">
         <div className="absolute inset-6 grid place-items-center rounded-lg bg-card text-center text-primary">
           <div><div className="font-display text-2xl font-bold">{open ? "Sessão liberada" : "Cortinas fechadas"}</div><div className="font-bold">{open ? "Sexta é dia de filme!" : "Sessão em preparo"}</div></div>

@@ -1,4 +1,4 @@
-export type DayLog = { [id: string]: number | undefined; ns?: number; t?: number };
+export type DayLog = { [id: string]: number | undefined };
 export type Log = Record<string, DayLog>;
 export type Wishes = { prog: string; food: string; act: string; t: number };
 export type State = { log: Log; wishes: Wishes };
@@ -25,7 +25,7 @@ export const ACTIVITIES = GROUPS.flatMap((g) => g.items.map((i) => ({ ...i, colo
 
 export const pad = (n: number) => String(n).padStart(2, "0");
 export const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-export const parseIso = (s: string) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+export const parseIso = (s: string) => { const [y = 1970, m = 1, d = 1] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 export const addDays = (s: string, n: number) => { const d = parseIso(s); d.setDate(d.getDate() + n); return iso(d); };
 export const isWeekday = (s: string) => { const w = parseIso(s).getDay(); return w >= 1 && w <= 5; };
 export const schoolCounts = (s: string, day?: DayLog) => isWeekday(s) && !day?.ns;
