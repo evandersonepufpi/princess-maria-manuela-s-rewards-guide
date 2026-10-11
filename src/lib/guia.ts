@@ -28,7 +28,7 @@ export const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${p
 export const parseIso = (s: string) => { const [y = 1970, m = 1, d = 1] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 export const addDays = (s: string, n: number) => { const d = parseIso(s); d.setDate(d.getDate() + n); return iso(d); };
 export const isWeekday = (s: string) => { const w = parseIso(s).getDay(); return w >= 1 && w <= 5; };
-export const schoolCounts = (s: string, day?: DayLog) => isWeekday(s) && !day?.ns;
+export const schoolCounts = (s: string, day?: DayLog) => isWeekday(s) && !day?.["ns"];
 export const activeActivities = (s: string, day?: DayLog) =>
   ACTIVITIES.filter((a) => a.id !== SCHOOL_ID || schoolCounts(s, day));
 export const dayMax = (s: string, day?: DayLog) => activeActivities(s, day).length;
@@ -54,7 +54,7 @@ export function mergeState(a: State, b: State | null): State {
   if (!b) return a;
   const log: Log = { ...a.log };
   for (const [d, v] of Object.entries(b.log || {})) {
-    if (!log[d] || (v.t ?? 0) > (log[d].t ?? 0)) log[d] = v;
+    if (!log[d] || (v["t"] ?? 0) > (log[d]?.["t"] ?? 0)) log[d] = v;
   }
   const wishes = (b.wishes?.t ?? 0) > (a.wishes?.t ?? 0) ? b.wishes : a.wishes;
   return { log, wishes };

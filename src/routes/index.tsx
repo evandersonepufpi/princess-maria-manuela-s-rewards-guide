@@ -120,7 +120,7 @@ function Dashboard() {
     }
     if (nextVal === -1) { setScared(true); setTimeout(() => setScared(false), 1200); }
   };
-  const toggleNs = () => setLog({ ...log, [sel]: { ...(log[sel] || {}), ns: day?.ns ? undefined : 1, t: Date.now() } });
+  const toggleNs = () => setLog({ ...log, [sel]: { ...(log[sel] || {}), ns: day?.["ns"] ? undefined : 1, t: Date.now() } });
 
   useEffect(() => { if (!celebrate) return; const t = setTimeout(() => setCelebrate(null), 1800); return () => clearTimeout(t); }, [celebrate]);
 
@@ -178,7 +178,7 @@ function Dashboard() {
                             <div className="mt-1 text-xs text-muted-foreground">
                               {!isWeekday(sel) ? "Fim de semana: não conta" : (
                                 <button disabled={future} onClick={toggleNs} className="g-text rounded-full border-2 px-2 py-0.5 font-bold" style={{ borderColor: "var(--g)" }}>
-                                  {day?.ns ? "Tem aula hoje" : "Sem aula hoje"}
+                                  {day?.["ns"] ? "Tem aula hoje" : "Sem aula hoje"}
                                 </button>)}
                             </div>)}
                         </div>
