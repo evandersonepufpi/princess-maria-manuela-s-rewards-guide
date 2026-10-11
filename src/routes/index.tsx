@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useHydrated } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
-  GROUPS, ACTIVITIES, SCHOOL_ID, iso, addDays, parseIso, isWeekday, activeActivities, dayMax, dayStars, dayNeg,
+  GROUPS, SCHOOL_ID, iso, addDays, parseIso, isWeekday, activeActivities, dayMax, dayStars, dayNeg,
   weekDays, monthDaysUntil, sumStars, sumMax, goal, level, mergeState, remoteRead, remoteSave,
   type Log, type Wishes, type State,
 } from "@/lib/guia";
@@ -368,5 +368,3 @@ function Celebration({ text }: { text: string }) {
     </div>);
 }
 
-// keep ACTIVITIES import used for type completeness
-void ACTIVITIES;
