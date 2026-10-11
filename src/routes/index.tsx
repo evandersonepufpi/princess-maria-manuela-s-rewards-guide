@@ -268,7 +268,7 @@ function FilmStrip({ week, log, today, sel, onPick, stars, goalN }: { week: stri
           {week.map((d, i) => {
             const s = dayStars(d, log[d]); const fut = d > today;
             return (
-              <button key={d} onClick={() => !fut && onPick(d)} disabled={fut} style={gv(DAY_COLORS[i])}
+              <button key={d} onClick={() => !fut && onPick(d)} disabled={fut} style={gv(DAY_COLORS[i] ?? "var(--gold)")}
                 className={`relative flex-1 rounded-lg p-2 text-center ${fut ? "bg-muted opacity-50" : "g-bg"} ${d === sel ? "ring-4 ring-accent" : ""}`}>
                 {i === 6 && <span className="absolute -top-1 right-1 rounded bg-accent px-1 text-[10px] font-black text-accent-foreground">FILME</span>}
                 <div className="font-display font-bold text-primary-foreground">{WD[parseIso(d).getDay()]}</div>

@@ -21,7 +21,7 @@ describe("regras do guia", () => {
       { log: { a: { x: 1, t: 5 } }, wishes: { prog: "a", food: "", act: "", t: 1 } },
       { log: { a: { x: -1, t: 9 } }, wishes: { prog: "b", food: "", act: "", t: 0 } },
     );
-    expect(m.log.a.x).toBe(-1);
+    expect(m.log["a"]?.["x"]).toBe(-1);
     expect(m.wishes.prog).toBe("a");
   });
 });
