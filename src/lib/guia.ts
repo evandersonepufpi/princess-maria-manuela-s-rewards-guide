@@ -19,7 +19,7 @@ export const GROUPS = [
   { id: "brinq", name: "Hora dos brinquedos", color: "var(--g-brinq)", items: [
     ["dividir", "Dividir os brinquedos"], ["cuidar", "Cuidar dos brinquedos"], ["organizar", "Organizar os brinquedos"]] },
   { id: "coracao", name: "Coração tranquilo", color: "var(--g-coracao)", items: [["oracoes", "Fazer orações"]] },
-].map((g) => ({ ...g, items: g.items.map(([id, label]) => ({ id, label })) }));
+].map((g) => ({ ...g, items: g.items.map(([id = "", label = ""]) => ({ id, label })) }));
 
 export const ACTIVITIES = GROUPS.flatMap((g) => g.items.map((i) => ({ ...i, color: g.color, group: g.id })));
 
