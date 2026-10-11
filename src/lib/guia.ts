@@ -48,7 +48,7 @@ export const sumMax = (log: Log, days: string[]) => days.reduce((a, d) => a + da
 export const goal = (max: number, pct = 0.7) => Math.ceil(max * pct);
 
 export const LEVELS = ["Faísca", "Brilho", "Magia", "Super magia", "Poder real"];
-export const level = (pct: number) => LEVELS[Math.min(4, Math.floor(pct * 5 - 1e-9) < 0 ? 0 : Math.min(4, Math.floor(pct * 5 - 1e-9)))];
+export const level = (pct: number) => LEVELS[Math.max(0, Math.min(4, Math.floor(pct * 5)))];
 
 export function mergeState(a: State, b: State | null): State {
   if (!b) return a;
